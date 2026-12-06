@@ -1,5 +1,6 @@
 from pathlib import Path
 from load_data import load_movies
+import numpy as np
 movies = load_movies()
 
 # 1. Количество прочитанных строк
@@ -71,10 +72,21 @@ report_text = "\n".join(text)
 print(report_text)
 
 output_path = Path(__file__).parent.parent / "results" / "answers.txt"
-output_path.write_text(report_text, encoding="utf-8")
+output_path.parent.mkdir(parents=True, exist_ok=True)
 
+with open(output_path, "w", encoding="utf-8") as f:
+    f.write(report_text + "\n")
 
+#Numpy
 
+values = np.array([movie['score'] for movie in movies]) 
+print(f'Количество отзывов: {values.shape}')
+print(f'Средняя оценка: {values.mean():,.2f}, максимальная: {values.max()}')
+above_average = values[values > values.mean()]
+print(f'Количество значений выше среднего: {len(above_average)}') 
+table = np.array([[movie['year'], movie['runtime']] for movie in movies], dtype=int)
+print(table.shape)
+print(table[:3, :2])
 
 
     
