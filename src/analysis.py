@@ -14,13 +14,17 @@ def get_average_budget(movies):
 
 
 # 3. Самый кассовый жанр
-def get_top_genre(movies):
+def get_gross_by_genre(movies):
     genre_gross = {}
     for movie in movies:
         genre = movie["genre"]
         genre_gross[genre] = genre_gross.get(genre, 0) + movie["gross"]
-    top_genre = max(genre_gross, key=genre_gross.get)
-    return top_genre
+    return genre_gross
+
+
+def get_top_genre(movies):
+    genre_gross = get_gross_by_genre(movies)
+    return max(genre_gross, key=genre_gross.get)
 
 
 # 4. Кассовые сборы по годам
@@ -107,13 +111,14 @@ ax.set_ylabel("Кассовые сборы")
 ax.grid(True)
 fig.savefig("charts/by_year.png", dpi=160, bbox_inches="tight")
 
-genre1= list(get_top_genre(movies).keys())
-grossgenre = list(get_top_genre(movies).values())
+genre1= list(get_gross_by_genre(movies).keys())
+grossgenre = list(get_gross_by_genre(movies).values())
 
 fig, ax = plt.subplots(figsize=(10, 5))
-ax.plot(genre1, grossgenre, linewidth=2)
+ax.bar(genre1, grossgenre, linewidth=2)
 ax.set_title("График 'Кассовые сборы фильмов по жанрам'")
 ax.set_xlabel("Жанр")
+ax.tick_params(axis="x", rotation=45)
 ax.set_ylabel("Кассовые сборы")
 ax.grid(True)
 fig.savefig("charts/by_genre.png", dpi=160, bbox_inches="tight")
