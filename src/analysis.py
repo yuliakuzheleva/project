@@ -88,6 +88,39 @@ table = np.array([[movie['year'], movie['runtime']] for movie in movies], dtype=
 print(table.shape)
 print(table[:3, :2])
 
+#Графики
+
+import matplotlib.pyplot as plt
+import numpy as np
+from pathlib import Path
+
+charts = Path("charts")
+
+years = list(get_gross_by_year(movies).keys())
+gross = list(get_gross_by_year(movies).values())
+
+fig, ax = plt.subplots(figsize=(10, 5))
+ax.plot(years, gross, linewidth=2)
+ax.set_title("График 'Кассовые сборы фильмов по годам'")
+ax.set_xlabel("Год")
+ax.set_ylabel("Кассовые сборы")
+ax.grid(True)
+fig.savefig("charts/by_year.png", dpi=160, bbox_inches="tight")
+
+genre1= list(get_top_genre(movies).keys())
+grossgenre = list(get_top_genre(movies).values())
+
+fig, ax = plt.subplots(figsize=(10, 5))
+ax.plot(genre1, grossgenre, linewidth=2)
+ax.set_title("График 'Кассовые сборы фильмов по жанрам'")
+ax.set_xlabel("Жанр")
+ax.set_ylabel("Кассовые сборы")
+ax.grid(True)
+fig.savefig("charts/by_genre.png", dpi=160, bbox_inches="tight")
+
+
+
+
 
     
     
