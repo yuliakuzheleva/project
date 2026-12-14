@@ -123,6 +123,18 @@ ax.set_ylabel("Кассовые сборы")
 ax.grid(True)
 fig.savefig("charts/by_genre.png", dpi=160, bbox_inches="tight")
 
+scores = [movie["score"] for movie in movies]
+fig, ax = plt.subplots(figsize=(10, 5))
+ax.hist(scores, edgecolor="black")
+ax.set_title("Распределение оценок фильмов (IMDb)")
+ax.set_xlabel("Оценка")
+ax.set_ylabel("Количество фильмов")
+ax.grid(axis="y")
+fig.savefig("charts/score_hist.png", dpi=160, bbox_inches="tight")
+plt.close(fig)
+
+
+
 
 
 
