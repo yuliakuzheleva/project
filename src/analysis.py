@@ -133,6 +133,18 @@ ax.grid(axis="y")
 fig.savefig("charts/score_hist.png", dpi=160, bbox_inches="tight")
 plt.close(fig)
 
+budgets = [movie["budget"] for movie in movies]
+gross_values = [movie["gross"] for movie in movies]
+
+fig, ax = plt.subplots(figsize=(10, 5))
+ax.scatter(budgets, gross_values, alpha=0.4)
+ax.set_title("Зависимость кассовых сборов от бюджета фильма")
+ax.set_xlabel("Бюджет, $")
+ax.set_ylabel("Кассовые сборы, $")
+ax.grid(True)
+fig.savefig("charts/budget_vs_gross.png", dpi=160, bbox_inches="tight")
+plt.close(fig)
+
 
 
 
